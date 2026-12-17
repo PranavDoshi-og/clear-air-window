@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clear Air Window — Campus Cricket Smog Advisor</title>
+<style>
+  :root {
+    --bg: #f5f7f9;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --accent: #0f766e;
+    --good-bg: #ecfdf5; --good-fg: #065f46;
+    --mod-bg: #fffbeb;  --mod-fg: #92400e;
+    --bad-bg: #fef2f2;  --bad-fg: #991b1b;
+    --unk-bg: #f3f4f6;  --unk-fg: #374151;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+    line-height: 1.45;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
+  .sub { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
+  .controls { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  select, button {
+    font-size: 0.92rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+  }
+  button {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { opacity: 0.92; }
+  .banner {
+    background: linear-gradient(135deg, #0f766e, #115e59);
+    color: #fff;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .banner small { opacity: 0.85; display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .banner strong { font-size: 1.15rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .gcard {
+    background: var(--card);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+    text-align: left;
+  }
+  .gcard:hover { border-color: #99f6e4; transform: translateY(-1px); }
+  .gcard.active { border-color: var(--accent); box-shadow: 0 2px 10px rgba(15,118,110,0.12); }
+  .gcard .gname { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.35rem; }
+  .gcard .gpm { font-size: 1.45rem; font-weight: 700; }
+  .gcard .gpm small { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .b-good { background: var(--good-bg); color: var(--good-fg); }
+  .b-mod  { background: var(--mod-bg);  color: var(--mod-fg); }
+  .b-bad  { background: var(--bad-bg);  color: var(--bad-fg); }
+  .b-unk  { background: var(--unk-bg);  color: var(--unk-fg); }
+  .b-best { background: #fef3c7; color: #92400e; margin-left: 0.35rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+  .big { font-size: 2.35rem; font-weight: 800; line-height: 1.1; }
+  .big small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+  .guidance {
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    padding: 0.7rem 0.9rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.94rem;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+  .metric {
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+  }
+  .metric span { display: block; font-size: 0.75rem; color: var(--muted); }
+  .metric strong { font-size: 1rem; }
+  ul { margin: 0.5rem 0 1rem; padding-left: 1.2rem; color: #374151; font-size: 0.92rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+  td, th { text-align: left; padding: 0.45rem 0.35rem; border-bottom: 1px solid var(--border); }
+  .foot { margin-top: 1rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Clear Air Window</h1>
+      <p class="sub">Pick when &amp; where to practise during winter smog, and see how much to trust each reading.</p>
+    </div>
+    <div class="controls">
+      <select id="ground" aria-label="Select cricket ground"></select>
+      <button id="go">Refresh</button>
+    </div>
+  </header>
+
+  <div id="best-banner" class="banner" style="display:none"></div>
+  <div id="compare-grid" class="grid"></div>
+  <div id="out" class="card">Loading grounds and air quality readings...</div>
+
+  <p class="foot">
+    Weighted by inverse distance (D0 = 3 km) and freshness (tau = 3 h) · CPCB PM2.5 bands · Built on AWS
+  </p>
+
+<script>
+const RAW_API_URL = "PASTE_API_URL_HERE"; // from `sam deploy` output
+const API_URL = RAW_API_URL.startsWith("http") ? RAW_API_URL : "";
+const $ = id => document.getElementById(id);
+
+let latestComparison = null;
+
+function badgeClass(pm25) {
+  if (pm25 == null) return "b-unk";
+  if (pm25 <= 60) return "b-good";
+  if (pm25 <= 90) return "b-mod";
+  return "b-bad";
+}
+
+function renderDetail(d) {
+  const t = d.trust || {};
+  const rows = (d.stations || []).map(s => `
+    <tr>
+      <td>${s.station}</td>
+      <td>${Number(s.distance_km).toFixed(1)} km</td>
+      <td><strong>${s.pm25}</strong></td>
+      <td>${s.age_hours} h ago</td>
+      <td>${s.weight != null ? Number(s.weight).toFixed(2) : "–"}</td>
+    </tr>`).join("");
+
+  $("out").innerHTML = `
+    <div class="hero">
+      <div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-bottom:0.2rem">${d.ground ? d.ground.name : ""}</div>
+        <div class="big">${d.pm25 ?? "–"} <small>µg/m³ PM2.5</small></div>
+      </div>
+      <div style="text-align:right">
+        <span class="badge ${badgeClass(d.pm25)}">${d.category} · ${d.verdict}</span>
+        <div style="margin-top:0.4rem">
+          <span class="badge b-unk">Confidence: ${d.confidence}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="guidance">
+      <strong>Captain's Guidance:</strong> ${d.guidance || d.verdict}
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><span>Active Stations</span><strong>${t.station_count ?? (d.stations || []).length}</strong></div>
+      <div class="metric"><span>Nearest Sensor</span><strong>${t.nearest_km != null ? t.nearest_km + " km" : "–"}</strong></div>
+      <div class="metric"><span>Freshest Reading</span><strong>${t.freshest_h != null ? t.freshest_h + " h ago" : "–"}</strong></div>
+      <div class="metric"><span>Station Spread</span><strong>${t.spread_pm25 != null ? t.spread_pm25 + " µg/m³" : "–"}</strong></div>
+    </div>
+
+    <ul>${(d.reasons || []).map(r => `<li>${r}</li>`).join("")}</ul>
+
+    ${rows ? `
+    <table>
+      <thead><tr><th>Station</th><th>Distance</th><th>PM2.5</th><th>Last reported</th><th>Weight</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>` : `<p style="color:var(--muted);margin:0">No nearby station readings available.</p>`}
+  `;
+}
+
+function renderComparison(data, selectedId) {
+  const best = (data.grounds || []).find(x => x.ground.id === data.best_ground_id);
+  if (best) {
+    $("best-banner").style.display = "flex";
+    $("best-banner").innerHTML = `
+      <div>
+        <small>Best Ground Right Now</small>
+        <strong>${best.ground.name}</strong>
+      </div>
+      <div style="text-align:right">
+        <strong>${best.pm25 ?? "–"} µg/m³ · ${best.verdict}</strong>
+        <small>Confidence: ${best.confidence}</small>
+      </div>`;
+  } else {
+    $("best-banner").style.display = "none";
+  }
+
+  $("compare-grid").innerHTML = (data.grounds || []).map(item => {
+    const isBest = item.ground.id === data.best_ground_id;
+    const isActive = item.ground.id === selectedId;
+    return `
+      <button type="button" class="gcard ${isActive ? "active" : ""}" data-id="${item.ground.id}">
+        <div class="gname">${item.ground.name}${isBest ? '<span class="badge b-best">Best Pick</span>' : ""}</div>
+        <div class="gpm">${item.pm25 ?? "–"} <small>PM2.5</small></div>
+        <div style="margin-top:0.35rem">
+          <span class="badge ${badgeClass(item.pm25)}">${item.verdict}</span>
+        </div>
+      </button>`;
+  }).join("");
+
+  document.querySelectorAll(".gcard").forEach(btn => {
+    btn.onclick = () => selectGround(btn.dataset.id);
+  });
+}
+
+async function selectGround(id) {
+  $("ground").value = id;
+  if (latestComparison) {
+    renderComparison(latestComparison, id);
+    const match = (latestComparison.grounds || []).find(g => g.ground.id === id);
+    if (match) {
+      renderDetail(match);
+      return;
+    }
+  }
+  $("out").textContent = "Loading...";
+  const d = await (await fetch(API_URL + "/recommend?ground=" + encodeURIComponent(id))).json();
+  renderDetail(d);
+}
+
+async function loadAll() {
+  $("out").textContent = "Loading grounds and readings...";
+  try {
+    const comp = await (await fetch(API_URL + "/compare")).json();
+    latestComparison = comp;
+    const grounds = (comp.grounds || []).map(x => x.ground);
+    const current = $("ground").value || comp.best_ground_id || (grounds[0] && grounds[0].id);
+    $("ground").innerHTML = grounds.map(g => `<option value="${g.id}">${g.name}</option>`).join("");
+    if (current) {
+      await selectGround(current);
+    }
+  } catch (err) {
+    const gs = await (await fetch(API_URL + "/grounds")).json();
+    $("ground").innerHTML = gs.map(g => `<option value="${g.id}">${g.name}</option>`).join("");
+    if (gs[0]) await selectGround(gs[0].id);
+  }
+}
+
+$("ground").onchange = e => selectGround(e.target.value);
+$("go").onclick = loadAll;
+loadAll();
+</script>
+</body>
+</html>

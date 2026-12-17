@@ -1,0 +1,6 @@
+[
+  {"id": "coep-ground", "name": "COEP Tech Ground, Shivajinagar (Pune)", "lat": 18.5293, "lon": 73.8565},
+  {"id": "sppu-ground", "name": "SPPU University Ground (Pune)", "lat": 18.5529, "lon": 73.8258},
+  {"id": "deccan-gym", "name": "Deccan Gymkhana Ground (Pune)", "lat": 18.5167, "lon": 73.8420},
+  {"id": "iitd-ground", "name": "IIT Delhi Cricket Ground (New Delhi)", "lat": 28.5450, "lon": 77.1926}
+]

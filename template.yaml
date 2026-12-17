@@ -1,0 +1,75 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Clear Air Window - Winter Hacks 2026
+
+Parameters:
+  OpenAqApiKey:
+    Type: String
+    NoEcho: true
+
+Globals:
+  Function:
+    Runtime: python3.12
+    MemorySize: 256
+    Timeout: 30
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref ReadingsTable
+        OPENAQ_API_KEY: !Ref OpenAqApiKey
+
+Resources:
+  ReadingsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: ground_id, AttributeType: S}
+        - {AttributeName: sk, AttributeType: S}
+      KeySchema:
+        - {AttributeName: ground_id, KeyType: HASH}
+        - {AttributeName: sk, KeyType: RANGE}
+      TimeToLiveSpecification: {AttributeName: expires, Enabled: true}
+
+  IngestFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: ingest.handler.lambda_handler
+      Timeout: 120
+      Policies:
+        - DynamoDBWritePolicy: {TableName: !Ref ReadingsTable}
+      Events:
+        Every30Min:
+          Type: Schedule
+          Properties:
+            Schedule: rate(30 minutes)
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET]
+        AllowHeaders: ["*"]
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/
+      Handler: api.handler.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy: {TableName: !Ref ReadingsTable}
+      Events:
+        Grounds:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: /grounds, Method: GET}
+        Compare:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: /compare, Method: GET}
+        Recommend:
+          Type: HttpApi
+          Properties: {ApiId: !Ref Api, Path: /recommend, Method: GET}
+
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"
