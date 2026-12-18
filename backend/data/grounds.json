@@ -2,5 +2,13 @@
   {"id": "coep-ground", "name": "COEP Tech Ground, Shivajinagar (Pune)", "lat": 18.5293, "lon": 73.8565},
   {"id": "sppu-ground", "name": "SPPU University Ground (Pune)", "lat": 18.5529, "lon": 73.8258},
   {"id": "deccan-gym", "name": "Deccan Gymkhana Ground (Pune)", "lat": 18.5167, "lon": 73.8420},
-  {"id": "iitd-ground", "name": "IIT Delhi Cricket Ground (New Delhi)", "lat": 28.5450, "lon": 77.1926}
+  {"id": "iitd-ground", "name": "IIT Delhi Cricket Ground (New Delhi)", "lat": 28.5450, "lon": 77.1926},
+  {"id": "dtu-ground", "name": "DTU Sports Complex (New Delhi)", "lat": 28.7501, "lon": 77.1177},
+  {"id": "iitb-ground", "name": "IIT Bombay Gymkhana Ground (Mumbai)", "lat": 19.1334, "lon": 72.9133},
+  {"id": "oval-maidan", "name": "Oval Maidan, Churchgate (Mumbai)", "lat": 18.9296, "lon": 72.8295},
+  {"id": "iisc-ground", "name": "IISc Gymkhana Ground (Bengaluru)", "lat": 13.0219, "lon": 77.5671},
+  {"id": "cubbon-nets", "name": "Cubbon Park / MG Road Nets (Bengaluru)", "lat": 12.9788, "lon": 77.5996},
+  {"id": "iiith-ground", "name": "IIIT Hyderabad Ground (Hyderabad)", "lat": 17.4456, "lon": 78.3489},
+  {"id": "iitm-ground", "name": "IIT Madras Chemplast Ground (Chennai)", "lat": 12.9915, "lon": 80.2337},
+  {"id": "ju-ground", "name": "Jadavpur University Ground (Kolkata)", "lat": 22.4989, "lon": 88.3714}
 ]

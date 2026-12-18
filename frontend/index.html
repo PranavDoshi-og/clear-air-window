@@ -243,10 +243,35 @@
   .win-time { font-weight: 600; color: #f1f5f9; }
   .win-note { font-size: 0.76rem; color: var(--muted); }
 
+  /* City Filter Bar */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+    margin-bottom: 0.9rem;
+  }
+  .f-btn {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.34rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .f-btn:hover { color: var(--text); border-color: rgba(148,163,184,0.35); }
+  .f-btn.active {
+    background: rgba(45, 212, 191, 0.16);
+    color: var(--teal);
+    border-color: rgba(45, 212, 191, 0.45);
+  }
+
   /* Comparison Cards */
   .grid-4 {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 0.85rem;
     margin-bottom: 1.15rem;
   }
@@ -464,6 +489,7 @@
     </div>
   </section>
 
+  <div id="city-filters" class="filter-bar"></div>
   <section id="compare-grid" class="grid-4"></section>
 
   <section id="out" class="bento-main">
@@ -482,6 +508,7 @@ const API_URL = RAW_API_URL.startsWith("http") ? RAW_API_URL : "";
 const $ = id => document.getElementById(id);
 
 let latestComparison = null;
+let activeCity = "All";
 
 function badgeClass(pm25) {
   if (pm25 == null) return "b-unk";
@@ -515,7 +542,8 @@ function confDots(conf) {
 }
 
 function cityTag(name) {
-  return name.includes("Delhi") ? "DELHI NCR" : "PUNE";
+  const m = /\(([^)]+)\)/.exec(name || "");
+  return m ? m[1] : "Campus";
 }
 
 function readinessChips(pm25) {
@@ -591,10 +619,24 @@ function renderSpotlight(best) {
 }
 
 function renderComparison(data, selectedId) {
-  const best = (data.grounds || []).find(x => x.ground.id === data.best_ground_id);
+  const all = data.grounds || [];
+  const best = all.find(x => x.ground.id === data.best_ground_id);
   renderSpotlight(best);
 
-  $("compare-grid").innerHTML = (data.grounds || []).map(item => {
+  const cities = ["All", ...new Set(all.map(x => cityTag(x.ground.name)))];
+  $("city-filters").innerHTML = cities.map(c =>
+    `<button type="button" class="f-btn ${activeCity === c ? "active" : ""}" data-city="${c}">${c}</button>`
+  ).join("");
+  document.querySelectorAll(".f-btn").forEach(btn => {
+    btn.onclick = () => {
+      activeCity = btn.dataset.city;
+      renderComparison(latestComparison, $("ground").value);
+    };
+  });
+
+  const visible = activeCity === "All" ? all : all.filter(x => cityTag(x.ground.name) === activeCity);
+
+  $("compare-grid").innerHTML = visible.map(item => {
     const isBest = item.ground.id === data.best_ground_id;
     const isActive = item.ground.id === selectedId;
     const barW = Math.min(100, Math.max(6, ((item.pm25 || 0) / 220) * 100));
