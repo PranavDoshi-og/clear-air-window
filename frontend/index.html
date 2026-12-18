@@ -4,108 +4,276 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clear Air Window — Campus Cricket Smog Advisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f7f9;
-    --card: #ffffff;
-    --text: #111827;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-    --accent: #0f766e;
-    --good-bg: #ecfdf5; --good-fg: #065f46;
-    --mod-bg: #fffbeb;  --mod-fg: #92400e;
-    --bad-bg: #fef2f2;  --bad-fg: #991b1b;
-    --unk-bg: #f3f4f6;  --unk-fg: #374151;
+    --bg-deep: #061019;
+    --bg-mid: #0c1d2c;
+    --glass: rgba(14, 28, 43, 0.72);
+    --glass-strong: rgba(18, 36, 54, 0.88);
+    --border: rgba(148, 163, 184, 0.16);
+    --border-bright: rgba(45, 212, 191, 0.45);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #2dd4bf;
+    --accent-2: #38bdf8;
+    --good: #34d399;   --good-bg: rgba(16, 185, 129, 0.16);
+    --mod: #fbbf24;    --mod-bg: rgba(245, 158, 11, 0.16);
+    --bad: #fb7185;    --bad-bg: rgba(244, 63, 94, 0.18);
+    --unk: #cbd5e1;    --unk-bg: rgba(148, 163, 184, 0.16);
   }
   * { box-sizing: border-box; }
   body {
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    background: var(--bg);
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     color: var(--text);
-    max-width: 900px;
+    background:
+      radial-gradient(900px 500px at 12% -5%, rgba(45, 212, 191, 0.20), transparent 60%),
+      radial-gradient(800px 500px at 92% 8%, rgba(56, 189, 248, 0.16), transparent 55%),
+      radial-gradient(700px 450px at 50% 100%, rgba(16, 185, 129, 0.12), transparent 60%),
+      linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #091722 100%);
+    position: relative;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+  /* Subtle stadium floodlight & pitch grid backdrop */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 50% 25%, black 30%, transparent 80%);
+    z-index: 0;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
-    line-height: 1.45;
+    padding: 2rem 1.25rem 3.5rem;
   }
   header {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
   }
-  h1 { margin: 0; font-size: 1.65rem; letter-spacing: -0.02em; }
-  .sub { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.95rem; }
-  .controls { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-  select, button {
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.25), rgba(56, 189, 248, 0.2));
+    border: 1px solid rgba(45, 212, 191, 0.4);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 24px rgba(45, 212, 191, 0.18);
+    flex-shrink: 0;
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: -0.025em;
+    background: linear-gradient(90deg, #ffffff 0%, #a5f3fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
     font-size: 0.92rem;
-    padding: 0.5rem 0.85rem;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
   }
-  button {
-    background: var(--accent);
+  .controls {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  select, button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    transition: all 0.18s ease;
+  }
+  select {
+    background: var(--glass-strong);
+    color: var(--text);
+    padding: 0.58rem 0.9rem;
+    backdrop-filter: blur(12px);
+    min-width: 240px;
+  }
+  select:focus { outline: none; border-color: var(--accent); }
+  .btn-primary {
+    background: linear-gradient(135deg, #14b8a6, #0284c7);
     color: #fff;
-    border-color: var(--accent);
+    border: none;
+    padding: 0.6rem 1.15rem;
     font-weight: 600;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    box-shadow: 0 6px 20px rgba(20, 184, 166, 0.28);
   }
-  button:hover { opacity: 0.92; }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* Best ground spotlight */
   .banner {
-    background: linear-gradient(135deg, #0f766e, #115e59);
-    color: #fff;
-    border-radius: 12px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 1.25rem;
+    background: linear-gradient(120deg, rgba(15, 118, 110, 0.42), rgba(14, 116, 144, 0.34));
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(45, 212, 191, 0.38);
+    border-radius: 16px;
+    padding: 1.15rem 1.4rem;
+    margin-bottom: 1.35rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 1rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
   }
-  .banner small { opacity: 0.85; display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  .banner strong { font-size: 1.15rem; }
+  .banner-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5eead4;
+    margin-bottom: 0.2rem;
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+    70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  }
+  .banner-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; }
+  .banner-right { text-align: right; }
+  .banner-pm { font-size: 1.2rem; font-weight: 700; color: #fff; }
+  .banner-conf { font-size: 0.8rem; color: #cbd5e1; }
+
+  /* Comparison Grid */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.4rem;
   }
   .gcard {
-    background: var(--card);
+    background: var(--glass);
+    backdrop-filter: blur(14px);
     color: var(--text);
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 0.85rem 1rem;
-    cursor: pointer;
-    transition: border-color 0.15s, transform 0.1s;
-    text-align: left;
-  }
-  .gcard:hover { border-color: #99f6e4; transform: translateY(-1px); }
-  .gcard.active { border-color: var(--accent); box-shadow: 0 2px 10px rgba(15,118,110,0.12); }
-  .gcard .gname { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.35rem; }
-  .gcard .gpm { font-size: 1.45rem; font-weight: 700; }
-  .gcard .gpm small { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
-  .badge {
-    display: inline-block;
-    padding: 0.15rem 0.55rem;
-    border-radius: 999px;
-    font-size: 0.76rem;
-    font-weight: 600;
-  }
-  .b-good { background: var(--good-bg); color: var(--good-fg); }
-  .b-mod  { background: var(--mod-bg);  color: var(--mod-fg); }
-  .b-bad  { background: var(--bad-bg);  color: var(--bad-fg); }
-  .b-unk  { background: var(--unk-bg);  color: var(--unk-fg); }
-  .b-best { background: #fef3c7; color: #92400e; margin-left: 0.35rem; }
-  .card {
-    background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.25rem;
+    border-radius: 14px;
+    padding: 1rem 1.05rem;
+    cursor: pointer;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .gcard::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--muted));
+    opacity: 0.85;
+  }
+  .gcard.t-good { --card-accent: var(--good); }
+  .gcard.t-mod  { --card-accent: var(--mod); }
+  .gcard.t-bad  { --card-accent: var(--bad); }
+  .gcard:hover {
+    border-color: rgba(148, 163, 184, 0.4);
+    transform: translateY(-2px);
+    background: var(--glass-strong);
+  }
+  .gcard.active {
+    border-color: var(--border-bright);
+    background: var(--glass-strong);
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25), 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+  .gname {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .gpm {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .gpm small { font-family: 'Inter', sans-serif; font-size: 0.76rem; font-weight: 500; color: var(--muted); }
+  .mini-bar {
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-top: 0.15rem;
+  }
+  .mini-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--card-accent, var(--accent));
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.62rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    width: fit-content;
+  }
+  .b-good { background: var(--good-bg); color: var(--good); border: 1px solid rgba(52, 211, 153, 0.3); }
+  .b-mod  { background: var(--mod-bg);  color: var(--mod);  border: 1px solid rgba(251, 191, 36, 0.3); }
+  .b-bad  { background: var(--bad-bg);  color: var(--bad);  border: 1px solid rgba(251, 113, 133, 0.35); }
+  .b-unk  { background: var(--unk-bg);  color: var(--unk);  border: 1px solid rgba(148, 163, 184, 0.25); }
+  .b-best { background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.35); flex-shrink: 0; }
+
+  /* Detail Panel */
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
   }
   .hero {
     display: flex;
@@ -113,50 +281,153 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 1rem;
+    padding-bottom: 1.15rem;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.15rem;
   }
-  .big { font-size: 2.35rem; font-weight: 800; line-height: 1.1; }
-  .big small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+  .ground-label { font-size: 0.86rem; color: var(--accent); font-weight: 600; margin-bottom: 0.2rem; }
+  .big {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .big small { font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+
+  /* CPCB Spectrum Scale */
+  .scale-wrap { margin-bottom: 1.15rem; }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .scale-bar {
+    position: relative;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #10b981 0%, #34d399 20%, #fbbf24 42%, #f97316 65%, #ef4444 85%, #991b1b 100%);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .scale-pin {
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #0f172a;
+    box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(0,0,0,0.5);
+    transform: translate(-50%, -50%);
+    transition: left 0.35s ease;
+  }
+
   .guidance {
-    background: #f8fafc;
+    background: rgba(45, 212, 191, 0.08);
+    border: 1px solid rgba(45, 212, 191, 0.25);
     border-left: 4px solid var(--accent);
-    padding: 0.7rem 0.9rem;
-    border-radius: 6px;
-    margin-bottom: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.15rem;
     font-size: 0.94rem;
+    color: #e2e8f0;
   }
   .metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 0.65rem;
-    margin-bottom: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.15rem;
   }
   .metric {
-    background: #f9fafb;
+    background: rgba(15, 23, 42, 0.55);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
   }
-  .metric span { display: block; font-size: 0.75rem; color: var(--muted); }
-  .metric strong { font-size: 1rem; }
-  ul { margin: 0.5rem 0 1rem; padding-left: 1.2rem; color: #374151; font-size: 0.92rem; }
+  .metric span { display: block; font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .metric strong { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; color: #f8fafc; }
+
+  .reasons {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .reasons li {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .reasons li::before {
+    content: "›";
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.15;
+  }
+
+  .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
-  td, th { text-align: left; padding: 0.45rem 0.35rem; border-bottom: 1px solid var(--border); }
-  .foot { margin-top: 1rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+  th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.55rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  td {
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    color: #e2e8f0;
+  }
+  tr:hover td { background: rgba(255, 255, 255, 0.03); }
+  .w-cell { display: flex; align-items: center; gap: 0.5rem; }
+  .w-bar { width: 54px; height: 6px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .w-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 99px; }
+
+  .foot {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 600px) {
+    .banner-right { text-align: left; }
+    select { width: 100%; }
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
   <header>
-    <div>
-      <h1>Clear Air Window</h1>
-      <p class="sub">Pick when &amp; where to practise during winter smog, and see how much to trust each reading.</p>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+          <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+          <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Clear Air Window</h1>
+        <p class="sub">Pick when &amp; where to practise during winter smog — with transparent sensor trust.</p>
+      </div>
     </div>
     <div class="controls">
       <select id="ground" aria-label="Select cricket ground"></select>
-      <button id="go">Refresh</button>
+      <button id="go" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        Refresh
+      </button>
     </div>
   </header>
 
@@ -165,8 +436,9 @@
   <div id="out" class="card">Loading grounds and air quality readings...</div>
 
   <p class="foot">
-    Weighted by inverse distance (D0 = 3 km) and freshness (tau = 3 h) · CPCB PM2.5 bands · Built on AWS
+    Inverse-distance (D₀ = 3 km) &amp; freshness (τ = 3 h) weighting · CPCB PM2.5 bands · Powered by AWS Lambda, DynamoDB &amp; OpenAQ v3
   </p>
+</div>
 
 <script>
 const RAW_API_URL = "https://n5u7q3121g.execute-api.us-east-1.amazonaws.com"; // from `sam deploy` output
@@ -182,28 +454,56 @@ function badgeClass(pm25) {
   return "b-bad";
 }
 
+function toneClass(pm25) {
+  if (pm25 == null) return "";
+  if (pm25 <= 60) return "t-good";
+  if (pm25 <= 90) return "t-mod";
+  return "t-bad";
+}
+
+function scalePct(pm25) {
+  if (pm25 == null) return 0;
+  return Math.max(2, Math.min(98, (pm25 / 220) * 100));
+}
+
 function renderDetail(d) {
   const t = d.trust || {};
-  const rows = (d.stations || []).map(s => `
-    <tr>
-      <td>${s.station}</td>
-      <td>${Number(s.distance_km).toFixed(1)} km</td>
-      <td><strong>${s.pm25}</strong></td>
-      <td>${s.age_hours} h ago</td>
-      <td>${s.weight != null ? Number(s.weight).toFixed(2) : "–"}</td>
-    </tr>`).join("");
+  const rows = (d.stations || []).map(s => {
+    const w = s.weight != null ? Number(s.weight) : 0;
+    const wPct = Math.min(100, Math.round(w * 180));
+    return `
+      <tr>
+        <td>${s.station}</td>
+        <td>${Number(s.distance_km).toFixed(1)} km</td>
+        <td><strong>${s.pm25}</strong></td>
+        <td>${s.age_hours} h ago</td>
+        <td>
+          <div class="w-cell">
+            <span>${s.weight != null ? w.toFixed(2) : "–"}</span>
+            <div class="w-bar"><div class="w-fill" style="width:${wPct}%"></div></div>
+          </div>
+        </td>
+      </tr>`;
+  }).join("");
 
   $("out").innerHTML = `
     <div class="hero">
       <div>
-        <div style="font-size:0.85rem;color:var(--muted);margin-bottom:0.2rem">${d.ground ? d.ground.name : ""}</div>
+        <div class="ground-label">${d.ground ? d.ground.name : ""}</div>
         <div class="big">${d.pm25 ?? "–"} <small>µg/m³ PM2.5</small></div>
       </div>
-      <div style="text-align:right">
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.45rem">
         <span class="badge ${badgeClass(d.pm25)}">${d.category} · ${d.verdict}</span>
-        <div style="margin-top:0.4rem">
-          <span class="badge b-unk">Confidence: ${d.confidence}</span>
-        </div>
+        <span class="badge b-unk">Confidence: ${d.confidence}</span>
+      </div>
+    </div>
+
+    <div class="scale-wrap">
+      <div class="scale-labels">
+        <span>0 Good</span><span>30</span><span>60 Satisfactory</span><span>90 Moderate</span><span>120 Poor</span><span>220+ Severe</span>
+      </div>
+      <div class="scale-bar">
+        ${d.pm25 != null ? `<div class="scale-pin" style="left:${scalePct(d.pm25)}%"></div>` : ""}
       </div>
     </div>
 
@@ -218,13 +518,15 @@ function renderDetail(d) {
       <div class="metric"><span>Station Spread</span><strong>${t.spread_pm25 != null ? t.spread_pm25 + " µg/m³" : "–"}</strong></div>
     </div>
 
-    <ul>${(d.reasons || []).map(r => `<li>${r}</li>`).join("")}</ul>
+    <ul class="reasons">${(d.reasons || []).map(r => `<li>${r}</li>`).join("")}</ul>
 
     ${rows ? `
-    <table>
-      <thead><tr><th>Station</th><th>Distance</th><th>PM2.5</th><th>Last reported</th><th>Weight</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>` : `<p style="color:var(--muted);margin:0">No nearby station readings available.</p>`}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Station</th><th>Distance</th><th>PM2.5</th><th>Last reported</th><th>Weight</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>` : `<p style="color:var(--muted);margin:0">No nearby station readings available.</p>`}
   `;
 }
 
@@ -234,12 +536,12 @@ function renderComparison(data, selectedId) {
     $("best-banner").style.display = "flex";
     $("best-banner").innerHTML = `
       <div>
-        <small>Best Ground Right Now</small>
-        <strong>${best.ground.name}</strong>
+        <div class="banner-kicker"><span class="pulse-dot"></span> Best Ground Right Now</div>
+        <div class="banner-title">${best.ground.name}</div>
       </div>
-      <div style="text-align:right">
-        <strong>${best.pm25 ?? "–"} µg/m³ · ${best.verdict}</strong>
-        <small>Confidence: ${best.confidence}</small>
+      <div class="banner-right">
+        <div class="banner-pm">${best.pm25 ?? "–"} µg/m³ · ${best.verdict}</div>
+        <div class="banner-conf">Confidence: ${best.confidence} · ${best.category}</div>
       </div>`;
   } else {
     $("best-banner").style.display = "none";
@@ -248,13 +550,16 @@ function renderComparison(data, selectedId) {
   $("compare-grid").innerHTML = (data.grounds || []).map(item => {
     const isBest = item.ground.id === data.best_ground_id;
     const isActive = item.ground.id === selectedId;
+    const barW = Math.min(100, Math.max(6, ((item.pm25 || 0) / 220) * 100));
     return `
-      <button type="button" class="gcard ${isActive ? "active" : ""}" data-id="${item.ground.id}">
-        <div class="gname">${item.ground.name}${isBest ? '<span class="badge b-best">Best Pick</span>' : ""}</div>
-        <div class="gpm">${item.pm25 ?? "–"} <small>PM2.5</small></div>
-        <div style="margin-top:0.35rem">
-          <span class="badge ${badgeClass(item.pm25)}">${item.verdict}</span>
+      <button type="button" class="gcard ${toneClass(item.pm25)} ${isActive ? "active" : ""}" data-id="${item.ground.id}">
+        <div class="gname">
+          <span>${item.ground.name}</span>
+          ${isBest ? '<span class="badge b-best">Best Pick</span>' : ""}
         </div>
+        <div class="gpm">${item.pm25 ?? "–"} <small>PM2.5</small></div>
+        <div class="mini-bar"><div class="mini-fill" style="width:${barW}%"></div></div>
+        <span class="badge ${badgeClass(item.pm25)}">${item.verdict}</span>
       </button>`;
   }).join("");
 
@@ -279,7 +584,7 @@ async function selectGround(id) {
 }
 
 async function loadAll() {
-  $("out").textContent = "Loading grounds and readings...";
+  $("out").textContent = "Loading grounds and live AWS readings...";
   try {
     const comp = await (await fetch(API_URL + "/compare")).json();
     latestComparison = comp;
